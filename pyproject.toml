@@ -33,6 +33,9 @@ dynamic = ["readme"]
 [project.urls]
 repository = "https://github.com/tariqshihadah/cpm"
 
+[tool.setuptools.package-data]
+"*" = ["*.json"]
+
 [tool.setuptools.packages.find]
 include = ["cpm*"]
 exclude = ["cpm.tests*"]
