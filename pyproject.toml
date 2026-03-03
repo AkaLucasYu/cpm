@@ -11,8 +11,8 @@ license = {file = "LICENSE"}
 keywords=["safety", "data", "analysis", "highway", "roadway", "hsm", "prediction", "statistics"]
 authors = [
     {name = "Tariq Shihadah", email = "tariq.shihadah@gmail.com"},
-    {name = "Mahdi Rajabi", email = ""},
-    {name = "Kim Kolody", email = ""}
+    {name = "Mahdi Rajabi"},
+    {name = "Kim Kolody"}
 ]
 dependencies = [
     "numpy", 

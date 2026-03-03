@@ -11,7 +11,6 @@
 from cmath import exp
 import math, os
 
-from pkg_resources import BINARY_DIST
 from cpm.base import Model, Limits, Values, Reference
 
 
@@ -90,20 +89,20 @@ model.add_validator(
     Limits(key='length', vmin=0.01, vmax=100,
         notes=['0.01 miles or more']))
 model.add_validator(
-    Limits(key='length_inc_en', vmin=0, 
-        vmax=lambda length: length,
+    Limits(key='length_inc_en', vmin=0,
+        vmax=lambda length: length, enforce='snap',
         notes=['Speed change lane areas must be less than the segment length']))
 model.add_validator(
-    Limits(key='length_inc_ex', vmin=0, 
-        vmax=lambda length, length_inc_en: length - length_inc_en,
+    Limits(key='length_inc_ex', vmin=0,
+        vmax=lambda length, length_inc_en: length - length_inc_en, enforce='snap',
         notes=['Speed change lane areas must be less than the segment length']))
 model.add_validator(
-    Limits(key='length_dec_en', vmin=0, 
-        vmax=lambda length: length,
+    Limits(key='length_dec_en', vmin=0,
+        vmax=lambda length: length, enforce='snap',
         notes=['Speed change lane areas must be less than the segment length']))
 model.add_validator(
-    Limits(key='length_dec_ex', vmin=0, 
-        vmax=lambda length, length_dec_en: length - length_dec_en,
+    Limits(key='length_dec_ex', vmin=0,
+        vmax=lambda length, length_dec_en: length - length_dec_en, enforce='snap',
         notes=['Speed change lane areas must be less than the segment length']))
 
 # Curve length

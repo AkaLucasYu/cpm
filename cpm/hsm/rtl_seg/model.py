@@ -54,7 +54,7 @@ model.add_validator(
     Values(key='spiral_transition', values=(0,0.5,1), notes='0: not present; \
 0.5: present on one end only; 1: present on both ends'))
 model.add_validator(
-    Limits(key='curve_length', vmin=0, vmax=lambda length: length, 
+    Limits(key='curve_length', vmin=0, vmax=lambda length: length, enforce='snap',
         notes='Length of the horizontal curve in miles'))
 model.add_validator(
     Limits(key='curve_radius', vmin=0, vmax=1e5, 
